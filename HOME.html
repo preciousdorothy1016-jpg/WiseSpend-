@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiseSpend! Helping you Achieve Financial Literacy</title>
+
+    <style>
+    :root {
+      --green-dark: #438653;
+      --green: #65a773;
+      --green-light: #dff3e2;
+      --green-pale: #f1faf2;
+      --text: #34423a;
+      --border: #c9dfce;
+      --white: #fff;     
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+
+        background-image: url('c:\\Users\\denni\\Downloads\\Seamless Line Style Pattern Featuring Currency Symbols and Financial Icons (1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+    }
+
+    .site-shell {
+      width: 300%;
+      max-width: 900px;
+      max-height: 3000px;
+      padding: 30px;
+      margin: 28px auto;
+      background: rgba(255, 255, 255, .96);
+      border: 2px solid #a1bbb0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(30, 70, 40, .16);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      color: white;
+      text-align: center;
+      background: var(--green);
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    header h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    header p { margin: 0; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: var(--green-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav button, .category-nav {
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 19px;
+      color: #294b32;
+      background: #f8fff8;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    nav button:hover, nav button.active, .category-nav:hover {
+      color: white;
+      background: #88c598;
+      transform: translateY(-1px);
+    }
+
+    main { padding: 28px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .content {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 34px);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(40, 80, 50, .07);
+    }
+
+    h2, h3 { color: var(--green-dark); }
+    h2 { margin-top: 0; text-align: center; }
+    h3 { margin-top: 28px; }
+    p, li { line-height: 1.75; }
+    li { margin-bottom: 7px; }
+    .center { text-align: center; }
+
+    .financial-image {
+      display: block;
+      width: min(100%, 460px);
+      height: auto;
+      margin: 22px auto;
+      border-radius: 10px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .principle {
+      min-height: 155px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--green-pale);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .principle h3 { margin: 0 0 10px; }
+    .principle p { margin: 0; font-size: .94rem; }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      color: #326b40;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-form label {
+      display: block;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid #b8cdbd;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .contact-form textarea { min-height: 130px; resize: vertical; }
+
+    .send-button {
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      background: var(--green-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .send-button:hover { background: #326b40; }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      align-items: center;
+    }
+
+    .social-links a {
+      color: #69a478;
+      font-weight: 700;
+      text-decoration: none;
+      align-items: center;
+    }
+    .social-links a:hover { text-decoration: underline; }
+    
+
+    footer {
+      padding: 16px;
+      color: white;
+      text-align: center;
+      background: var(--green);
+    }
+    footer p { margin: 0; }
+
+    @media (max-width: 650px) {
+      .site-shell { width: min(100% - 18px, 1100px); margin: 9px auto; }
+      header { flex-direction: column; }
+      main { padding: 14px; }
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <header>
+      <img class="logo" src="C:\Users\denni\Desktop\FINAL HTML PROJECT\56777566-2535-4997-ab9f-73c07c5a1e54.jpg" alt="WiseSpend logo">
+      <div>
+        <h1>WiseSpend! Helping You Achieve Financial Literacy</h1>
+        <p>Your journey to financial freedom starts here!</p>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <button type="button" class="active" data-page="home" onclick="showPage('home', this)">Home</button>
+      <button type="button" data-page="about" onclick="showPage('about', this)">About</button>
+      <button type="button" data-page="analyze" onclick="showPage('analyze', this)">Analyze Yourself</button>
+      <button type="button" data-page="contact" onclick="showPage('contact', this)">Contact</button>
+    </nav>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="content">
+          <h2>Overview of Financial Literacy</h2>
+          <p>Financial literacy refers to a person's ability to understand, manage, and make informed decisions about money. It involves having the knowledge and skills needed to handle personal finances, including budgeting, saving, spending, investing, managing debt, and planning for the future.</p>
+
+          <img class="financial-image"
+               src="https://th.bing.com/th/id/OIP.MFRydnPjh8pAr3cWT9t_PgHaE8?w=600" alt="Financial literacy">
+
+          <p>Being financially literate does not necessarily mean having a lot of money. Instead, it means knowing how to use the money you have wisely, regardless of your income or financial situation.</p>
+          <p>Financial literacy helps individuals understand their financial responsibilities, avoid unnecessary financial problems, and make better decisions that can improve their quality of life.</p>
+          <br><br>
+        
+          <h3>Importance of Financial Literacy</h3>
+          <p>Financial literacy plays an important role in everyday life because almost every decision involves money. Whether a person is a student receiving an allowance, an employee earning a salary, or a business owner managing profits, understanding finances helps them become more responsible.</p>
+          <h4>Some of its major benefits include:</h4>
+          <ol>
+            <li>Better money management – Helps individuals understand how to manage their income and expenses.</li>
+            <li>Financial stability – Encourages people to save money and prepare for unexpected situations.</li>
+            <li>Responsible spending – Helps individuals distinguish between needs and wants.</li>
+            <li>Debt prevention – Teaches people how to borrow responsibly and avoid unnecessary debt.</li>
+            <li>Future preparation – Helps individuals establish financial goals and prepare for major expenses.</li>
+            <li>Financial independence – Allows people to make their own financial decisions without constantly depending on others.</li>
+            <li>Protection against scams – Helps individuals recognize fraudulent financial activities and suspicious investment opportunities.</li>
+          </ol>
+          <br><br>
+
+          <h3>Different Levels of Financial Literacy</h3>
+          <p>Not everyone has the same level of financial knowledge. People have different financial experiences, responsibilities, and learning needs. They can generally be grouped into three categories.</p>
+
+          <h4>Beginners – People who are just starting</h4>
+          <ul>
+            <li>Have little to no experience managing money.</li>
+            <li>Need to understand budgeting, saving, and spending.</li>
+            <li>Need to develop good financial habits.</li>
+            <li>Focus on learning the fundamentals of money management.</li>
+          </ul>
+
+          <h4>Intermediate – People with financial experience</h4>
+          <ul>
+            <li>Have experience managing their income and expenses.</li>
+            <li>Understand basic saving and budgeting.</li>
+            <li>Need to improve debt management, investments, and financial planning.</li>
+            <li>Focus on growing and protecting their money.</li>
+          </ul>
+
+          <h4>Advanced – People who are financially literate but want improvement</h4>
+          <ul>
+            <li>Have advanced financial knowledge and skills.</li>
+            <li>Need to stay updated on financial trends and strategies.</li>
+            <li>Want to optimize their financial decisions and investments.</li>
+            <li>Focus on advanced financial planning and wealth building.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="content">
+          <h2>Core Principles</h2>
+
+          <div class="principles-grid">
+            <article class="principle">
+              <h3>Earning</h3>
+              <p>Understanding your income streams, net pay versus gross pay, and ways to increase your earning power.</p>
+            </article>
+            <article class="principle">
+              <h3>Budgeting</h3>
+              <p>Tracking money coming in and going out so you spend less than you earn.</p>
+            </article>
+            <article class="principle">
+              <h3>Saving</h3>
+              <p>Setting aside money for short-term goals and building an emergency fund for unexpected costs.</p>
+            </article>
+            <article class="principle">
+              <h3>Borrowing</h3>
+              <p>Managing debt wisely, understanding interest rates, and avoiding high-cost loans.</p>
+            </article>
+            <article class="principle">
+              <h3>Protecting</h3>
+              <p>Safeguarding your assets with insurance and staying alert against financial scams and fraud.</p>
+            </article>
+            <article class="principle">
+              <h3>Investments</h3>
+              <p>Understanding different investment options, risks, and strategies for building wealth over time.</p>
+            </article>
+            <article class="principle">
+              <h3>Debt</h3>
+              <p>Understanding different debt options, risks, and strategies for managing and reducing debt.</p>
+            </article>
+            <article class="principle">
+              <h3>Financial goals</h3>
+              <p>Setting clear, achievable financial objectives and creating a plan to reach them.</p>
+            </article>
+          </div>
+          <br><br>
+
+          <h3>Who Needs Financial Literacy?</h3>
+          <ul>
+            <li><strong>Students:</strong> To manage allowances, save money, and develop responsible spending habits.</li>
+            <li><strong>Young adults:</strong> To prepare for employment, independent living, and financial responsibilities.</li>
+            <li><strong>Employees:</strong> To manage salaries, bills, savings, and personal expenses.</li>
+            <li><strong>Entrepreneurs and business owners:</strong> To understand business finances, profits, losses, investments, and expenses.</li>
+            <li><strong>Parents and families:</strong> To manage household budgets and prepare for family needs and emergencies.</li>
+            <li><strong>Retirees and senior citizens:</strong> To manage retirement funds, pensions, savings, and healthcare expenses.</li>
+          </ul>
+          <br><br>
+
+          <h3>Ways to Improve Financial Literacy</h3>
+          <ol>
+            <li><strong>Attend financial literacy seminars and workshops</strong> to learn about money management.</li>
+            <li><strong>Read financial educational materials</strong> such as books, articles, and reliable online resources.</li>
+            <li><strong>Practice budgeting</strong> by tracking income and expenses.</li>
+            <li><strong>Develop a regular saving habit</strong> by setting aside a portion of available income.</li>
+            <li><strong>Learn about banking and investments</strong> to understand how different financial products work.</li>
+            <li><strong>Seek professional financial advice</strong> when making complicated financial decisions.</li>
+            <li><strong>Stay updated on financial information</strong> such as inflation, interest rates, and changes in financial regulations.</li>
+            <li><strong>Practice responsible financial decisions</strong> by applying what has been learned in everyday situations.</li>
+          </ol>
+          <br><br>
+
+          <h3>Common Financial Problems Faced by Individuals</h3>
+          <ul>
+            <li><strong>Overspending:</strong> Spending more money than they can afford.</li>
+            <li><strong>Lack of savings:</strong> Having little or no money reserved for emergencies.</li>
+            <li><strong>Poor budgeting:</strong> Not knowing where their money goes each month.</li>
+            <li><strong>Unnecessary debt:</strong> Borrowing money without understanding interest rates and repayment responsibilities.</li>
+            <li><strong>Lack of financial goals:</strong> Not having a clear plan for future financial needs.</li>
+            <li><strong>Investment misconceptions:</strong> Believing that all investments guarantee profits or that making money through investments is always easy.</li>
+            <li><strong>Financial scams:</strong> Falling for fraudulent offers because of a lack of financial awareness.</li>
+          </ul>
+          <br><br>
+
+          <h3>Overall Objective of Financial Literacy</h3>
+          <ul>
+            <li>Manage their money effectively.</li>
+            <li>Develop healthy saving and spending habits.</li>
+            <li>Avoid unnecessary financial difficulties.</li>
+            <li>Prepare for emergencies and unexpected expenses.</li>
+            <li>Make informed decisions about borrowing and investing.</li>
+            <li>Achieve personal and financial goals.</li>
+            <li>Build a financially secure and independent future.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="analyze" class="page">
+        <div class="content center">
+          <h2>Analyze Yourself</h2>
+          <p>Select which category of financial knowledge you belong to:</p>
+          <div class="category-nav">
+            <a class="category-nav" href="BEGINNER.html">Beginner</a>
+            <a class="category-nav" href="INTERMEDIATE.html">Intermediate</a>
+            <a class="category-nav" href="ADVANCED.html">Advanced</a>
+          </div>
+        </div>
+        <br><br>
+        <br><br>
+        <br><br>
+      </section>
+
+      <section id="contact" class="page">
+        <div class="content">
+          <div class="contact-layout">
+            <div>
+              <h2 class="center">Get in Touch!</h2>
+              <p class="center">If you need more help with your finances, keep in touch!</p>
+              <br><br>
+             <h2 class="center">My Socials!</h2>
+              <div class="social-links">
+               <svg height="37.7" id="ihxs6" viewBox="0 0 37.701 37.7" width="37.701" xmlns="http://www.w3.org/2000/svg">
+                            <a href="https://www.facebook.com/share/19atsn7Nse/" target="_blank" rel="noopener noreferrer">Facebook
+              <path d="M32.178,0H5.523A5.529,5.529,0,0,0,0,5.522V32.178A5.529,5.529,0,0,0,5.523,37.7H16.641V24.372H12.223V17.746h4.418V13.254a6.634,6.634,0,0,1,6.627-6.627h6.7v6.627h-6.7v4.492h6.7l-1.1,6.627h-5.6V37.7h8.91A5.529,5.529,0,0,0,37.7,32.178V5.522A5.529,5.529,0,0,0,32.178,0Zm0,0">
+              </path>
+                            </a>
+              </svg>
+             </div>
+            <div class="social-links">
+            <svg height="37.7" id="inclm" viewBox="0 0 37.701 37.7" width="37.701" xmlns="http://www.w3.org/2000/svg">
+                            <a href="https://www.instagram.com/wisespendd?evlk=MTJiMHVia29nbzhqOA==" target="_blank" rel="noopener noreferrer">Instagram
+
+              <path d="M37.587,11.078A13.839,13.839,0,0,0,36.711,6.5a9.238,9.238,0,0,0-2.174-3.339A9.241,9.241,0,0,0,31.2.989,13.837,13.837,0,0,0,26.622.114C24.612.022,23.969,0,18.85,0s-5.762.022-7.772.113A13.841,13.841,0,0,0,6.5.99,9.239,9.239,0,0,0,3.164,3.164,9.24,9.24,0,0,0,.989,6.5a13.838,13.838,0,0,0-.875,4.576C.022,13.088,0,13.73,0,18.85s.022,5.762.114,7.772A13.835,13.835,0,0,0,.99,31.2a9.237,9.237,0,0,0,2.174,3.339A9.236,9.236,0,0,0,6.5,36.71a13.832,13.832,0,0,0,4.576.876c2.011.092,2.653.113,7.772.113s5.762-.022,7.772-.113A13.834,13.834,0,0,0,31.2,36.71,9.637,9.637,0,0,0,36.711,31.2a13.834,13.834,0,0,0,.876-4.576c.091-2.011.113-2.653.113-7.772s-.022-5.761-.113-7.772ZM34.194,26.467a10.429,10.429,0,0,1-.649,3.5,6.242,6.242,0,0,1-3.578,3.578,10.43,10.43,0,0,1-3.5.649c-1.987.091-2.584.11-7.617.11s-5.63-.019-7.617-.11a10.433,10.433,0,0,1-3.5-.649,5.842,5.842,0,0,1-2.167-1.41,5.839,5.839,0,0,1-1.41-2.167,10.429,10.429,0,0,1-.649-3.5c-.091-1.988-.11-2.584-.11-7.617s.019-5.629.11-7.617a10.437,10.437,0,0,1,.649-3.5,5.844,5.844,0,0,1,1.41-2.168,5.836,5.836,0,0,1,2.168-1.41,10.428,10.428,0,0,1,3.5-.649c1.988-.091,2.584-.11,7.617-.11h0c5.033,0,5.63.019,7.617.11a10.431,10.431,0,0,1,3.5.649,5.845,5.845,0,0,1,2.167,1.41,5.836,5.836,0,0,1,1.41,2.168,10.42,10.42,0,0,1,.649,3.5c.091,1.988.11,2.584.11,7.617S34.285,24.479,34.194,26.467Zm0,0" transform="translate(0 0)">
+              </path>
+              <path d="M134.219,124.539a9.68,9.68,0,1,0,9.68,9.68A9.68,9.68,0,0,0,134.219,124.539Zm0,15.963a6.283,6.283,0,1,1,6.284-6.284A6.283,6.283,0,0,1,134.219,140.5Zm0,0" transform="translate(-115.369 -115.369)">
+              </path>
+              <path d="M366.454,90.888a2.262,2.262,0,1,1-2.262-2.262A2.262,2.262,0,0,1,366.454,90.888Zm0,0" transform="translate(-335.279 -82.1)">
+              </path>
+                            </a>
+            </svg>
+            </div>
+        </div>
+
+            <form class="contact-form" onsubmit="sendMessage(event)">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="Your name" required>
+
+              <label for="contact-number">Contact Number</label>
+              <input id="contact-number" name="number" type="tel" placeholder="Your contact number">
+
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="Your email address" required>
+
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" placeholder="Write your message..." required></textarea>
+
+              <button class="send-button" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Precious Dorothy N. Bontogon. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function showPage(pageId, clickedButton) {
+      document.querySelectorAll(".page").forEach(function (page) {
+        page.classList.remove("active");
+      });
+
+      const selectedPage = document.getElementById(pageId);
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+      document.querySelectorAll("nav button").forEach(function (button) {
+        button.classList.remove("active");
+      });
+
+      if (clickedButton) {
+        clickedButton.classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+
+      const form = event.target;
+      const name = form.elements["name"].value.trim();
+      const number = form.elements["number"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const message = form.elements["message"].value.trim();
+
+      const subject = encodeURIComponent("WiseSpend Website Message");
+      const body = encodeURIComponent(
+        "Name: " + name + "\n" +
+        "Contact Number: " + number + "\n" +
+        "Email: " + email + "\n\n" +
+        "Message:\n" + message
+      );
+
+      window.location.href = "mailto:preciousdorothy.n.bontogon@gmail.com?subject=" + subject + "&body=" + body;
+    }
+  </script>
+</body>
+</html>
