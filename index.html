@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiseSpend! Helping you Achieve Financial Literacy</title>
+
+    <style>
+    :root {
+      --green-dark: #438653;
+      --green: #65a773;
+      --green-light: #dff3e2;
+      --green-pale: #f1faf2;
+      --text: #34423a;
+      --border: #c9dfce;
+      --white: #fff;     
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+
+        background-image: url('c:\\Users\\denni\\Downloads\\Seamless Line Style Pattern Featuring Currency Symbols and Financial Icons (1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+    }
+
+    .site-shell {
+      width: min(100% - 36px, 950px);
+      max-width: 950px;
+      max-height: 3000px;
+      padding: 30px;
+      margin: 28px auto;
+      background: rgba(255, 255, 255, .96);
+      border: 2px solid #a1bbb0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(30, 70, 40, .16);
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 76px;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 8px;
+      color: white;
+      text-align: center;
+      background: var(--green);
+    }
+
+    .logo {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+      transform: translateX(22px);
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    header > div {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 8px; font-size: clamp(1.35rem, 3.5vw, 2.2rem); }
+    header p { margin: 0; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: var(--green-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav button, .category-nav {
+      border: 0;
+      border-radius: 22px;
+      padding: 11px 19px;
+      color: #294b32;
+      background: #f8fff8;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+
+    nav button:hover, nav button.active, .category-nav:hover {
+      color: white;
+      background: #88c598;
+      transform: translateY(-1px);
+    }
+
+    main { padding: 28px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .content {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 34px);
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(40, 80, 50, .07);
+    }
+
+    h2, h3 { color: var(--green-dark); }
+    h2 { margin-top: 0; text-align: center; }
+    h3 { margin-top: 28px; }
+    p, li { line-height: 1.75; }
+    li { margin-bottom: 7px; }
+    .center { text-align: center; }
+
+    .financial-image {
+      display: block;
+      width: min(100%, 460px);
+      height: auto;
+      margin: 22px auto;
+      border-radius: 10px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .principle {
+      min-height: 155px;
+      padding: 20px 16px;
+      text-align: center;
+      background: var(--green-pale);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .principle h3 { margin: 0 0 10px; }
+    .principle p { margin: 0; font-size: .94rem; }
+
+    .category-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+      color: #326b40;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+      align-items: start;
+    }
+
+    .contact-form label {
+      display: block;
+      margin: 0 0 6px;
+      font-weight: 700;
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      margin-bottom: 16px;
+      padding: 12px;
+      border: 1px solid #b8cdbd;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    .contact-form textarea { min-height: 130px; resize: vertical; }
+
+    .send-button {
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 6px;
+      color: white;
+      background: var(--green-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .send-button:hover { background: #326b40; }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      align-items: center;
+    }
+
+    .social-links a {
+      color: #69a478;
+      font-weight: 700;
+      text-decoration: none;
+      align-items: center;
+    }
+    .social-links a:hover { text-decoration: underline; }
+    
+    footer {
+      padding: 16px;
+      color: white;
+      text-align: center;
+      background: var(--green);
+    }
+    footer p { margin: 0; }
+
+
+    .account-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--green-pale);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .account-button {
+      border: 1px solid var(--green-dark);
+      border-radius: 22px;
+      padding: 10px 20px;
+      color: white;
+      background: var(--green-dark);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .account-button:hover {
+      background: #326b40;
+      transform: translateY(-1px);
+    }
+
+    .account-button.secondary {
+      color: #294b32;
+      background: white;
+    }
+
+    .account-button.secondary:hover {
+      color: white;
+      background: var(--green);
+    }
+
+    .bottom-logout-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 22px 16px;
+      background: var(--green-pale);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .bottom-logout-area p {
+      margin: 0;
+      color: var(--green-dark);
+      font-weight: 700;
+    }
+
+    .bottom-logout-area[hidden] {
+      display: none;
+    }
+
+    .account-welcome {
+      color: var(--green-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    body:not(.authenticated) .site-shell {
+      display: none;
+    }
+
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(24, 48, 30, .58);
+    }
+
+    .login-overlay.open { display: flex; }
+    .login-overlay:not(.open) { display: none; }
+
+    .login-card {
+      position: relative;
+      width: min(100%, 420px);
+      padding: 30px;
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .22);
+    }
+
+    .login-card h2 {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+    }
+
+    .login-card .login-description {
+      margin: 0 0 22px;
+      text-align: center;
+    }
+
+    .login-card label {
+      display: block;
+      margin: 14px 0 6px;
+      font-weight: 700;
+    }
+
+    .login-card input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #b8cdbd;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    .login-card input:focus {
+      outline: 2px solid #88c598;
+      border-color: var(--green-dark);
+    }
+
+    .login-card .login-submit {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .login-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      border: 0;
+      color: #45634c;
+      background: transparent;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .login-note {
+      margin: 16px 0 0;
+      color: #647269;
+      font-size: .82rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .login-error {
+      min-height: 1.2em;
+      margin: 10px 0 0;
+      color: #a12e2e;
+      font-size: .9rem;
+    }
+
+    .page > .content { width: 100%; box-sizing: border-box; }
+
+    #financial-tools-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      text-align: center;
+    }
+    #financial-tools-content .tool-list {
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0;
+    }
+    #financial-tools-content .tool-list li {
+      position: relative;
+      list-style: none;
+      width: 150px;
+      height: 90px;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.5s;
+    }
+    #financial-tools-content .tool-list li::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      box-shadow: 0 0 0 10px var(--clr), 0 0 0 20px var(--bg), 0 0 0 22px var(--clr);
+      transition: 0.5s;
+    }
+    #financial-tools-content .tool-list li:hover::before { inset: 20px; }
+    #financial-tools-content .tool-list li::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      transform: rotate(45deg);
+      transition: 0.5s;
+    }
+    #financial-tools-content .tool-list li:hover::after { transform: rotate(0deg); }
+    #financial-tools-content .tool-list a {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+    }
+    #financial-tools-content .tool-list a i {
+      font-size: 2em;
+      font-style: normal;
+      transition: 0.5s;
+      color: var(--clr);
+    }
+    #financial-tools-content .tool-list li:hover a i { transform: translateY(-40%); }
+    #financial-tools-content .tool-list a span {
+      position: absolute;
+      font-family: sans-serif;
+      color: var(--clr);
+      opacity: 0;
+      transition: 0.5s;
+      transform: scale(0) translateY(200%);
+      white-space: nowrap;
+    }
+    #financial-tools-content .tool-list li:hover a span {
+      opacity: 1;
+      transform: scale(1) translateY(100%);
+    }
+    #financial-tools-content .tool-list li:hover a i,
+    #financial-tools-content .tool-list a span {
+      filter: drop-shadow(0 0 20px var(--clr)) drop-shadow(0 0 40px var(--clr)) drop-shadow(0 0 60px var(--clr));
+    }
+    @media (max-width: 650px) {
+      #financial-tools-content .tool-list { gap: 35px; }
+    }
+
+    @media (max-width: 650px) {
+      .site-shell { width: calc(100% - 18px); max-width: 900px; margin: 9px auto; padding: 14px; }
+      header {
+        grid-template-columns: 52px minmax(0, 1fr) 52px;
+        gap: 6px;
+        padding: 14px 5px;
+      }
+      .logo { width: 52px; height: 52px; }
+      header h1 { font-size: clamp(1.05rem, 4.5vw, 1.5rem); }
+      main { padding: 14px; }
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="site-shell">
+    <header>
+      <img class="logo" src="C:\Users\denni\Desktop\FINAL HTML PROJECT\56777566-2535-4997-ab9f-73c07c5a1e54.jpg" alt="WiseSpend logo" align="left">
+      <div>
+        <center>
+        <h1>WiseSpend! Helping You Achieve</h1>
+                <h1>Financial Literacy</h1>
+        <p>Your journey to financial freedom starts here!</p>
+        </center>
+      </div>
+    </header>
+
+    <nav aria-label="Main navigation">
+      <button type="button" class="active" data-page="home" onclick="showPage('home', this)">Home</button>
+      <button type="button" data-page="about" onclick="showPage('about', this)">About</button>
+      <button type="button" data-page="analyze" onclick="showPage('analyze', this)">Analyze Yourself</button>
+      <button type="button" data-page="financial tools" onclick="showPage('financial tools', this)">Financial Tools</button>
+      <button type="button" data-page="contact" onclick="showPage('contact', this)">Contact</button>
+    </nav>
+
+    <div class="account-actions" aria-live="polite">
+      <span id="accountWelcome" class="account-welcome" hidden></span>
+      <button id="loginButton" class="account-button" type="button" onclick="openLogin()">Log In</button>
+    </div>
+
+    <main>
+      <section id="home" class="page active">
+        <div class="content">
+          <h2>Overview of Financial Literacy</h2>
+          <p>Financial literacy refers to a person's ability to understand, manage, and make informed decisions about money. It involves having the knowledge and skills needed to handle personal finances, including budgeting, saving, spending, investing, managing debt, and planning for the future.</p>
+
+          <img class="financial-image"
+               src="https://th.bing.com/th/id/OIP.MFRydnPjh8pAr3cWT9t_PgHaE8?w=600" alt="Financial literacy">
+
+          <p>Being financially literate does not necessarily mean having a lot of money. Instead, it means knowing how to use the money you have wisely, regardless of your income or financial situation.</p>
+          <p>Financial literacy helps individuals understand their financial responsibilities, avoid unnecessary financial problems, and make better decisions that can improve their quality of life.</p>
+          <br><br>
+        
+          <h3>Importance of Financial Literacy</h3>
+          <p>Financial literacy plays an important role in everyday life because almost every decision involves money. Whether a person is a student receiving an allowance, an employee earning a salary, or a business owner managing profits, understanding finances helps them become more responsible.</p>
+          <h4>Some of its major benefits include:</h4>
+          <ol>
+            <li>Better money management – Helps individuals understand how to manage their income and expenses.</li>
+            <li>Financial stability – Encourages people to save money and prepare for unexpected situations.</li>
+            <li>Responsible spending – Helps individuals distinguish between needs and wants.</li>
+            <li>Debt prevention – Teaches people how to borrow responsibly and avoid unnecessary debt.</li>
+            <li>Future preparation – Helps individuals establish financial goals and prepare for major expenses.</li>
+            <li>Financial independence – Allows people to make their own financial decisions without constantly depending on others.</li>
+            <li>Protection against scams – Helps individuals recognize fraudulent financial activities and suspicious investment opportunities.</li>
+          </ol>
+          <br><br>
+
+          <h3>Different Levels of Financial Literacy</h3>
+          <p>Not everyone has the same level of financial knowledge. People have different financial experiences, responsibilities, and learning needs. They can generally be grouped into three categories.</p>
+
+          <h4>Beginners – People who are just starting</h4>
+          <ul>
+            <li>Have little to no experience managing money.</li>
+            <li>Need to understand budgeting, saving, and spending.</li>
+            <li>Need to develop good financial habits.</li>
+            <li>Focus on learning the fundamentals of money management.</li>
+          </ul>
+
+          <h4>Intermediate – People with financial experience</h4>
+          <ul>
+            <li>Have experience managing their income and expenses.</li>
+            <li>Understand basic saving and budgeting.</li>
+            <li>Need to improve debt management, investments, and financial planning.</li>
+            <li>Focus on growing and protecting their money.</li>
+          </ul>
+
+          <h4>Advanced – People who are financially literate but want improvement</h4>
+          <ul>
+            <li>Have advanced financial knowledge and skills.</li>
+            <li>Need to stay updated on financial trends and strategies.</li>
+            <li>Want to optimize their financial decisions and investments.</li>
+            <li>Focus on advanced financial planning and wealth building.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about" class="page">
+        <div class="content">
+          <h2>Core Principles</h2>
+
+          <div class="principles-grid">
+            <article class="principle">
+              <h3>Earning</h3>
+              <p>Understanding your income streams, net pay versus gross pay, and ways to increase your earning power.</p>
+            </article>
+            <article class="principle">
+              <h3>Budgeting</h3>
+              <p>Tracking money coming in and going out so you spend less than you earn.</p>
+            </article>
+            <article class="principle">
+              <h3>Saving</h3>
+              <p>Setting aside money for short-term goals and building an emergency fund for unexpected costs.</p>
+            </article>
+            <article class="principle">
+              <h3>Borrowing</h3>
+              <p>Managing debt wisely, understanding interest rates, and avoiding high-cost loans.</p>
+            </article>
+            <article class="principle">
+              <h3>Protecting</h3>
+              <p>Safeguarding your assets with insurance and staying alert against financial scams and fraud.</p>
+            </article>
+            <article class="principle">
+              <h3>Investments</h3>
+              <p>Understanding different investment options, risks, and strategies for building wealth over time.</p>
+            </article>
+            <article class="principle">
+              <h3>Debt</h3>
+              <p>Understanding different debt options, risks, and strategies for managing and reducing debt.</p>
+            </article>
+            <article class="principle">
+              <h3>Financial goals</h3>
+              <p>Setting clear, achievable financial objectives and creating a plan to reach them.</p>
+            </article>
+          </div>
+          <br><br>
+
+          <h3>Who Needs Financial Literacy?</h3>
+          <ul>
+            <li><b>Students:</b> To manage allowances, save money, and develop responsible spending habits.</li>
+            <li><b>Young adults:</b> To prepare for employment, independent living, and financial responsibilities.</li>
+            <li><b>Employees:</b> To manage salaries, bills, savings, and personal expenses.</li>
+            <li><b>Entrepreneurs and business owners:</b> To understand business finances, profits, losses, investments, and expenses.</li>
+            <li><b>Parents and families:</b> To manage household budgets and prepare for family needs and emergencies.</li>
+            <li><b>Retirees and senior citizens:</b> To manage retirement funds, pensions, savings, and healthcare expenses.</li>
+          </ul>
+          <br><br>
+
+          <h3>Ways to Improve Financial Literacy</h3>
+          <ol>
+            <li><b>Attend financial literacy seminars and workshops</b> to learn about money management.</li>
+            <li><b>Read financial educational materials</b> such as books, articles, and reliable online resources.</li>
+            <li><b>Practice budgeting</b> by tracking income and expenses.</li>
+            <li><b>Develop a regular saving habit</b> by setting aside a portion of available income.</li>
+            <li><b>Learn about banking and investments</b> to understand how different financial products work.</li>
+            <li><b>Seek professional financial advice</b> when making complicated financial decisions.</li>
+            <li><b>Stay updated on financial information</b> such as inflation, interest rates, and changes in financial regulations.</li>
+            <li><b>Practice responsible financial decisions</b> by applying what has been learned in everyday situations.</li>
+          </ol>
+          <br><br>
+
+          <h3>Common Financial Problems Faced by Individuals</h3>
+          <ul>
+            <li><b>Overspending:</b> Spending more money than they can afford.</li>
+            <li><b>Lack of savings:</b> Having little or no money reserved for emergencies.</li>
+            <li><b>Poor budgeting:</b> Not knowing where their money goes each month.</li>
+            <li><b>Unnecessary debt:</b> Borrowing money without understanding interest rates and repayment responsibilities.</li>
+            <li><b>Lack of financial goals:</b> Not having a clear plan for future financial needs.</li>
+            <li><b>Investment misconceptions:</b> Believing that all investments guarantee profits or that making money through investments is always easy.</li>
+            <li><b>Financial scams:</b> Falling for fraudulent offers because of a lack of financial awareness.</li>
+          </ul>
+          <br><br>
+
+          <h3>Overall Objective of Financial Literacy</h3>
+          <ul>
+            <li>Manage their money effectively.</li>
+            <li>Develop healthy saving and spending habits.</li>
+            <li>Avoid unnecessary financial difficulties.</li>
+            <li>Prepare for emergencies and unexpected expenses.</li>
+            <li>Make informed decisions about borrowing and investing.</li>
+            <li>Achieve personal and financial goals.</li>
+            <li>Build a financially secure and independent future.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="analyze" class="page">
+        <div class="content center">
+          <h2>Analyze Yourself!</h2>
+          <p>Select which category of financial knowledge you belong to:</p>
+          <div class="category-nav">
+            <a class="category-nav" href="C:\Users\denni\Desktop\FINAL HTML PROJECT\HTML FINALS PROJECT\BEGINNER.html">Beginner</a>
+            <a class="category-nav" href="C:\Users\denni\Desktop\FINAL HTML PROJECT\HTML FINALS PROJECT\INTERMEDIATE.html">Intermediate</a>
+            <a class="category-nav" href="C:\Users\denni\Desktop\FINAL HTML PROJECT\HTML FINALS PROJECT\ADVANCED.html">Advanced</a>
+          </div>
+        </div>
+      </section>
+      <main>
+      <section id="financial tools" class="page">
+        <div class="content center" id="financial-tools-content">
+          <h2>Financial Tools</h2>
+          <ul class="tool-list" style="--bg: #ffffff; --clr: #abd4ad;">
+            <li><a href="./PROGRESS.html"><i aria-hidden="true">𖣠</i><span>Financial Progress</span></a></li>
+            <li><a href="./QUIZ.html"><i aria-hidden="true">𖡊</i><span>Financial Literacy Quiz</span></a></li>
+            <li><a href="./BADGES.html"><i aria-hidden="true">✮</i><span>Achievement Badges</span></a></li>
+          </ul> 
+        </div>  
+      </section>
+      </main>
+
+      <section id="contact" class="page">
+        <div class="content">
+          <div class="contact-layout">
+            <div>
+              <h2 class="center">Contact me!</h2>
+              <p class="center">If you need more help with your finances, keep in touch!</p>
+              <h3 class="center">Feel free to reach out on facebook as well!</h3>
+              <center><color="rgb(254, 220, 244);">
+              <div class="icon-block social-icon">
+            <svg height="37.7" id="ihxs6" viewBox="0 0 37.701 37.7" width="37.701" xmlns="http://www.w3.org/2000/svg">
+                            <a href="https://www.facebook.com/share/19atsn7Nse/" target="_blank" rel="noopener noreferrer">Facebook
+              <path d="M32.178,0H5.523A5.529,5.529,0,0,0,0,5.522V32.178A5.529,5.529,0,0,0,5.523,37.7H16.641V24.372H12.223V17.746h4.418V13.254a6.634,6.634,0,0,1,6.627-6.627h6.7v6.627h-6.7v4.492h6.7l-1.1,6.627h-5.6V37.7h8.91A5.529,5.529,0,0,0,37.7,32.178V5.522A5.529,5.529,0,0,0,32.178,0Zm0,0">
+              </path>
+                            </a>
+            </svg>
+          </div>
+          </color>
+        </center>
+        </div>
+
+            <form class="contact-form" onsubmit="sendMessage(event)">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="Your name" required>
+
+              <label for="contact-number">Contact Number</label>
+              <input id="contact-number" name="number" type="tel" placeholder="Your contact number">
+
+              <label for="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="Your email address" required>
+
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" placeholder="Write your message..." required></textarea>
+
+              <button class="send-button" type="submit">Send Message</button>
+              <p id="contact-status" role="status" aria-live="polite"></p>
+              <iframe id="contact-submit-frame" name="contact-submit-frame"
+                title="Contact form submission" style="display:none;"></iframe>
+            </form>
+          </div>
+          <br><br>
+          <div id="bottomLogoutArea" class="bottom-logout-area" hidden>
+      <p>Thank you for learning with WiseSpend! ♡</p>
+      <button id="logoutButton" class="account-button secondary" type="button" onclick="logout()">Log Out</button>
+    </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Precious Dorothy N. Bontogon. All rights reserved.</p>
+    </footer>
+  </div>
+
+    <div id="loginOverlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <h2 id="loginTitle">Welcome to WiseSpend!</h2>
+        <p class="login-description">Log in to continue your financial literacy journey.</p>
+
+        <form id="loginForm" onsubmit="login(event)">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" name="email" type="email" placeholder="Enter your email" autocomplete="username" required>
+
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="4">
+
+          <p id="loginError" class="login-error" role="alert"></p>
+          <button class="account-button login-submit" type="submit">Log In</button>
+        </form>
+      </div>
+    </div>
+
+  <script>
+    function showPage(pageId, clickedButton) {
+      document.querySelectorAll(".page").forEach(function (page) {
+        page.classList.remove("active");
+      });
+
+      const selectedPage = document.getElementById(pageId);
+      if (selectedPage) {
+        selectedPage.classList.add("active");
+      }
+
+      document.querySelectorAll("nav button").forEach(function (button) {
+        button.classList.remove("active");
+      });
+
+      if (clickedButton) {
+        clickedButton.classList.add("active");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Paste the Web App URL from your deployed Google Apps Script here.
+    const GOOGLE_APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    let contactSubmissionPending = false;
+
+    window.addEventListener("message", function (event) {
+      if (!event.data || event.data.type !== "wisespend-contact-result") return;
+      if (!contactSubmissionPending) return;
+      contactSubmissionPending = false;
+
+      const contactForm = document.querySelector(".contact-form");
+      const status = document.getElementById("contact-status");
+      if (event.data.success) {
+        if (contactForm) contactForm.reset();
+        if (status) {
+          status.textContent = "Your message has been sent to the WiseSpend Gmail inbox.";
+          status.style.color = "#326b40";
+        }
+      } else if (status) {
+        status.textContent = event.data.message || "Sorry, your message could not be sent. Please try again.";
+        status.style.color = "#a12e2e";
+      }
+    });
+
+    function sendMessage(event) {
+      event.preventDefault();
+
+      const visibleForm = event.target;
+      const status = document.getElementById("contact-status");
+      if (!visibleForm.reportValidity()) return;
+
+      if (GOOGLE_APPS_SCRIPT_URL === "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
+        if (status) {
+          status.textContent = "The contact form is not connected yet. Add your deployed Google Apps Script Web App URL to the code.";
+          status.style.color = "#a12e2e";
+        }
+        return;
+      }
+
+      const payload = {
+        name: visibleForm.elements["name"].value.trim(),
+        number: visibleForm.elements["number"].value.trim(),
+        email: visibleForm.elements["email"].value.trim(),
+        message: visibleForm.elements["message"].value.trim()
+      };
+
+      const hiddenForm = document.createElement("form");
+      hiddenForm.method = "POST";
+      hiddenForm.action = GOOGLE_APPS_SCRIPT_URL;
+      hiddenForm.target = "contact-submit-frame";
+      hiddenForm.style.display = "none";
+
+      Object.entries(payload).forEach(function ([key, value]) {
+        const field = document.createElement("input");
+        field.type = "hidden";
+        field.name = key;
+        field.value = value;
+        hiddenForm.appendChild(field);
+      });
+
+      document.body.appendChild(hiddenForm);
+      contactSubmissionPending = true;
+      if (status) {
+        status.textContent = "Submitting your message...";
+        status.style.color = "#326b40";
+      }
+      hiddenForm.submit();
+      window.setTimeout(function () { hiddenForm.remove(); }, 1000);
+    }
+
+    let wisespendDemoEmail = localStorage.getItem("wisespendDemoEmail") || "";
+
+    function login(event) {
+      event.preventDefault();
+
+      const emailInput = document.getElementById("loginEmail");
+      const passwordInput = document.getElementById("loginPassword");
+      const error = document.getElementById("loginError");
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!emailInput.checkValidity()) {
+        error.textContent = "Please enter a valid email address.";
+        emailInput.focus();
+        return;
+      }
+
+      if (password.length < 4) {
+        error.textContent = "Please enter a password with at least 4 characters.";
+        passwordInput.focus();
+        return;
+      }
+
+      wisespendDemoEmail = email;
+localStorage.setItem("wisespendDemoEmail", email);
+      document.getElementById("loginForm").reset();
+      error.textContent = "";
+      updateAccountDisplay();
+      openFinancialToolsFromHash();
+      window.addEventListener("DOMContentLoaded", openFinancialToolsFromHash);
+    }
+
+   
+
+    function logout() {
+      wisespendDemoEmail = "";
+localStorage.removeItem("wisespendDemoEmail");
+      updateAccountDisplay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateAccountDisplay() {
+      const isLoggedIn = Boolean(wisespendDemoEmail);
+      const welcome = document.getElementById("accountWelcome");
+      const loginButton = document.getElementById("loginButton");
+      const bottomLogoutArea = document.getElementById("bottomLogoutArea");
+      const overlay = document.getElementById("loginOverlay");
+
+      document.body.classList.toggle("authenticated", isLoggedIn);
+      bottomLogoutArea.hidden = !isLoggedIn;
+
+      if (isLoggedIn) {
+        welcome.textContent = "Logged in as " + wisespendDemoEmail;
+        welcome.hidden = false;
+        loginButton.hidden = true;
+        overlay.classList.remove("open");
+      } else {
+        welcome.textContent = "";
+        welcome.hidden = true;
+        loginButton.hidden = false;
+        overlay.classList.add("open");
+        document.getElementById("loginError").textContent = "";
+      }
+    }
+
+    function openFinancialToolsFromHash() {
+    if (window.location.hash === "#financial-tools") {
+        const button = document.querySelector(
+            'nav button[data-page="financial tools"]'
+        );
+
+        showPage("financial tools", button);
+    }
+}
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function () {
+        updateAccountDisplay();
+        openFinancialToolsFromHash();
+      });
+    } else {
+      updateAccountDisplay();
+      openFinancialToolsFromHash();
+    }
+
+  </script>
+</body>
+</html>
