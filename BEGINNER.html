@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiseSpend! Helping you Achieve Financial Literacy</title>
+
+        <style>
+       body {
+            margin: 0;
+            min-height: 100vh;
+
+            background-image: url('c:\\Users\\denni\\Downloads\\Seamless Line Style Pattern Featuring Currency Symbols and Financial Icons (1).jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px 15px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8fff8;
+            color: #444;
+        }
+
+        .brand-header {
+            display: grid;
+            grid-template-columns: 76px minmax(0, 1fr) 76px;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 8px;
+            color: white;
+            text-align: center;
+            background: #65a773;
+        }
+
+        .brand-header .logo {
+            grid-column: 1;
+            grid-row: 1;
+            justify-self: start;
+            transform: translateX(22px);
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .brand-header > div {
+            grid-column: 2;
+            grid-row: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .brand-header h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.35rem, 3.5vw, 2.2rem);
+        }
+
+        .brand-header p { margin: 0; }
+
+        @media (max-width: 650px) {
+            .brand-header {
+                grid-template-columns: 52px minmax(0, 1fr) 52px;
+                gap: 6px;
+                padding: 14px 5px;
+            }
+            .brand-header .logo {
+                width: 52px;
+                height: 52px;
+            }
+            .brand-header h1 {
+                font-size: clamp(1.05rem, 4.5vw, 1.5rem);
+            }
+        }
+
+
+        section {
+            display: none;
+            padding: 40px;
+            text-align: left;
+            min-height: 300px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        .information-container {
+           width: min(100% - 36px, 900px);
+      max-width: 950px;
+      max-height: 2000px;
+      padding: 30px;
+      margin: 28px auto;
+      background: rgba(255, 255, 255, .96);
+      border: 2px solid #a1bbb0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(30, 70, 40, .16);
+        }
+
+        .information-text {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+            overflow-wrap: break-word;
+        }
+
+        .information-text p {
+            margin-bottom: 18px;
+            text-indent: 30px;
+        }
+
+ h2, h3 { color: var(--green-dark); }
+    h2 { margin-top: 0; text-align: center; }
+    h3 { margin-top: 28px; }
+    p, li { line-height: 1.75; }
+    li { margin-bottom: 7px; }
+    .center { text-align: center; }
+
+        section.active {
+            display: block;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }  
+             .box {
+            width: 200px;
+            height: 3000px;
+            border: 2px solid rgb(168, 168, 168);
+            border-radius: 8px;
+            background-color: rgb(255, 255, 255);
+            text-align: center; 
+            padding: 20px;     
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .back-button {
+      display: inline-block;
+      width: auto;
+      margin: 18px 0 18px 20px;
+      padding: 7px 12px;
+      font-size: 13px;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      background: #2e7d32;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .back-button:hover {
+      background: #256428;
+    }
+        footer {
+            background-color: #65a773;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            width: 100%
+        }
+    </style>
+    </head>
+<body>
+    <div class="information-container">
+        <header class="brand-header">
+      <img class="logo" src="C:\Users\denni\Desktop\FINAL HTML PROJECT\56777566-2535-4997-ab9f-73c07c5a1e54.jpg" alt="WiseSpend logo" align="left" align="left">
+      <div>
+        <center>
+        <h1 style="text-align: center;">WiseSpend! Helping You Achieve</h1>
+                <h1 style="text-align: center;">Financial Literacy</h1>
+        <p>Your journey to financial freedom starts here!</p>
+        </center>
+      </div>
+    </header>
+
+    <header style="background-color: #9fd4aa; color: #ffffff; text-align: center; padding: 10px;">
+        <h1>BEGINNER</h1>
+    </header>
+    
+<h4 style="text-align: center;">These are people who have little to no knowledge about managing money. They may be students, young adults, or individuals who are starting to earn their own income.</h4>
+    <br><br>
+
+<h3>What you need:</h3> 
+<ul>
+  <li><b>Basic financial education</b>- Understanding what money management and financial literacy mean.</li>
+  <li><b>Budgeting skills</b>- Learning how to divide their allowance or income between needs, wants, and savings.</li>
+  <li><b>Saving habits</b>- Developing the habit of saving even small amounts of money.</li>
+  <li><b>Understanding needs and wants</b>- Learning how to prioritize important expenses.</li>
+  <li><b>Basic banking knowledge</b>- Understanding savings accounts, ATMs, and digital banking.</li>
+  <li><b>Spending discipline</b>- Avoiding impulsive buying and unnecessary expenses.</li>
+  </ul>
+
+  <p><b>Main goal:</b> To learn how to manage money properly, develop good financial habits, and become responsible with their spending.</p>
+<br><br>
+
+<h3>Recommended learning activities:</h3> 
+<ul>
+  <li>Attend basic financial literacy seminars.</li>
+  <li>Practice making a weekly or monthly budget.</li>
+  <li>Use a savings tracker or expense notebook.</li>
+  <li>Learn how to use a savings account or digital wallet responsibly.</li>
+  <li>Participate in activities about needs, wants, and responsible spending.</li>
+</ul>               
+<br><br>
+ <a class="back-button" href="./index.html#analyze">Back to Financial Tools</a> 
+      <br><br>
+     
+
+    <footer>
+        <p>© 2026 Precious Dorothy N. Bontogon. All rigths reserved</p>
+    </footer>
+    </section>
+
+    <script>
+        function showPage(pageId) {
+
+            let sections = document.querySelectorAll("section");
+
+            sections.forEach(function(section) {
+                section.classList.remove("active");
+            });
+
+            document.getElementById(pageId)
+                .classList.add("active");
+        }
+    </script>
+</div>
+</body>
+</html>
